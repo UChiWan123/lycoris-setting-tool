@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>スマスロ「リコリス・リコイル」設定推測ツール</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            walnut: {
+              950: '#16100e',
+              900: '#1f1714',
+              850: '#261d18',
+              800: '#2a201b',
+              700: '#382b24',
+              600: '#4a3a30',
+              500: '#655043',
+            },
+            brass: {
+              300: '#e2cba5',
+              400: '#c8a97e',
+              500: '#a98a5f',
+            },
+            cream: {
+              100: '#f5efe6',
+              200: '#e8dfd3',
+              300: '#d6cbc0',
+              400: '#b5a697',
+            },
+            accent: {
+              crimson: '#d9383a',
+              crimsonDark: '#b32729',
+              navy: '#2b5b84',
+              royal: '#4a89bd',
+              terracotta: '#a65d4e',
+              olive: '#7a8c55',
+              mustard: '#e0b44c',
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 明るいアイボリー／ウォームホワイトの背景に繊細なカフェ調の質感 */
+    body {
+      background-color: #faf8f5;
+      background-image:
+        radial-gradient(ellipse at 12% 8%, rgba(224, 180, 76, 0.06) 0%, transparent 45%),
+        radial-gradient(ellipse at 88% 92%, rgba(217, 56, 58, 0.04) 0%, transparent 45%),
+        repeating-linear-gradient(
+          92deg,
+          rgba(74, 53, 37, 0.015) 0px,
+          rgba(74, 53, 37, 0.015) 1px,
+          transparent 1px,
+          transparent 10px
+        );
+      color: #2e2119;
+      min-height: 100vh;
+    }
+
+    /* カード：清潔感のある白にウォールナットの繊細なボーダーと柔らかい影 */
+    .wood-card {
+      background-color: #ffffff;
+      border: 1px solid rgba(74, 53, 37, 0.16);
+      box-shadow: 0 6px 20px rgba(74, 53, 37, 0.06), 0 1px 3px rgba(74, 53, 37, 0.04);
+    }
+
+    /* 数値入力欄のスタイル */
+    .walnut-input {
+      background-color: #faf8f5;
+      border: 1px solid rgba(74, 53, 37, 0.28);
+      color: #2e2119;
+      transition: all 0.2s ease;
+    }
+    .walnut-input:focus {
+      outline: none;
+      border-color: #4a3525;
+      box-shadow: 0 0 0 3px rgba(92, 64, 51, 0.14);
+      background-color: #ffffff;
+    }
+    .walnut-input.input-error {
+      border-color: #d9383a;
+      box-shadow: 0 0 0 2px rgba(217, 56, 58, 0.16);
+      background-color: #fff8f8;
+    }
+    .walnut-input::placeholder {
+      color: #9e9086;
+    }
+
+    /* スピンボタンの微調整 */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.55;
+    }
+
+    /* 横棒グラフのアニメーション */
+    .bar-fill {
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* スクロールバー */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f0ebe3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c5b6a8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9f8d7d;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-[#4a3525]/15 selection:text-[#2e2119]">
+
+  <div class="w-full max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-10">
+
+    <!-- ヘッダー -->
+    <header class="mb-6 sm:mb-8 pb-5 border-b-2 border-[#4a3525]/25">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#4a3525]/20 text-[#5c4033] text-xs font-semibold tracking-wider mb-3 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-accent-crimson"></span>
+            <span class="w-2 h-2 rounded-full bg-accent-royal"></span>
+            <span class="w-2 h-2 rounded-full bg-accent-olive"></span>
+            <span class="w-2 h-2 rounded-full bg-accent-mustard"></span>
+            <span class="ml-1">BAYESIAN SETTING ESTIMATOR</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-[#2e2119] tracking-tight">
+            スマスロ「リコリス・リコイル」<br class="sm:hidden" />設定推測ツール
+          </h1>
+          <p class="mt-1.5 text-sm text-[#55473d]">
+            実戦データと暫定解析数値から、ポアソン分布・二項分布の対数尤度を用いて設定1〜6の可能性を数値的に推測します。
+          </p>
+        </div>
+        <div class="text-xs text-[#55473d] bg-white border border-[#4a3525]/20 rounded-xl px-3.5 py-2.5 self-start sm:self-auto shadow-sm">
+          <div class="font-bold text-[#4a3525] mb-0.5">計算ルール</div>
+          <div>・未入力と「0回」を厳密に区別</div>
+          <div>・再予想時は毎回全データで初期計算</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- エラーサマリー（バリデーションNG時のみ表示） -->
+    <div id="errorSummary" class="hidden mb-6 rounded-2xl bg-[#fff4f4] border border-accent-crimson/60 p-4 sm:p-5 shadow-sm">
+      <div class="flex items-start gap-3">
+        <div class="mt-0.5 w-6 h-6 rounded-full bg-accent-crimson/15 text-accent-crimson flex items-center justify-center flex-shrink-0 font-bold text-sm">!</div>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-sm sm:text-base font-bold text-[#9e1f21] mb-1.5">入力値にエラーがあるため、設定推測を実行できませんでした</h2>
+          <ul id="errorSummaryList" class="list-disc list-inside text-xs sm:text-sm text-[#7a2324] space-y-1"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 入力フォーム（再予想時も消去せず、常に同じフォームを維持） -->
+    <form id="estimatorForm" novalidate class="space-y-5">
+
+      <!-- 上段グリッド：① 回転数 & ③ AT関連 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- ① 回転数 -->
+        <section class="wood-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-accent-navy">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-accent-navy text-white text-xs font-bold">1</span>
+            <h2 class="text-base sm:text-lg font-bold text-[#2e2119]">回転数</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="totalGames" class="block text-sm font-semibold text-[#4a3525] mb-1.5">総回転数（G）</label>
+              <input id="totalGames" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
+              <p id="err-totalGames" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
+            </div>
+            <div>
+              <label for="normalGames" class="block text-sm font-semibold text-[#4a3525] mb-1.5">通常時回転数（G）</label>
+              <input id="normalGames" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
+              <p id="err-normalGames" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ③ AT関連 -->
+        <section class="wood-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-accent-terracotta">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-accent-terracotta text-white text-xs font-bold">3</span>
+            <h2 class="text-base sm:text-lg font-bold text-[#2e2119]">AT関連・直撃</h2>
+          </div>
+          <div class="grid grid-cols-1 gap-4">
+            <div>
+              <label for="atDirect" class="block text-sm font-semibold text-[#4a3525] mb-1.5">AT直撃回数</label>
+              <input id="atDirect" type="text" inputmode="numeric" placeholder="未入力（0回なら 0 と入力）" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
+              <p id="err-atDirect" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ② CZ関連 -->
+      <section class="wood-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-accent-crimson">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-accent-crimson text-white text-xs font-bold">2</span>
+            <h2 class="text-base sm:text-lg font-bold text-[#2e2119]">CZ関連</h2>
+          </div>
+          <p class="text-xs text-[#6e5e53]">
+            ※ CZ合計回数・AT初当たり回数は4項目の入力値から内部で自動計算します
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label for="obEntries" class="block text-sm font-semibold text-[#4a3525] mb-1.5">OPPOSITE BATTLE<br class="hidden lg:inline" /> 突入回数</label>
+            <input id="obEntries" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
+            <p id="err-obEntries" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
+          </div>
+          <div>
+            <label for="obWins" class="block text-sm font-semibold text-[#4a3525] mb-1.5">OPPOSITE BATTLE<br class="hidden lg:inline" /> 成功回数</label>
+            <input id="obWins" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
+            <p id="err-obWins" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
+          </div>
+          <div>
+            <label for="flEntries" class="block text-sm font-semibold text-[#4a3525] mb-1.5">FIRST LYCORIS<br class="hidden lg:inline" /> 突入回数</label>
+            <input id="flEntries" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
+            <p id="err-flEntries" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
+          </div>
+          <div>
+            <label for="flWins" class="block text-sm font-semibold text-[#4a3525] mb-1.5">FIRST LYCORIS<br class="hidden lg:inline" /> 成功回数</label>
+            <input id="flWins" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
+            <p id="err-flWins" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ④ 小役関連（共通ベル） -->
+      <section class="wood-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-accent-mustard">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-accent-mustard text-[#2e2119] text-xs font-bold">4</span>
+            <h2 class="text-base sm:text-lg font-bold text-[#2e2119]">小役関連（共通ベル）</h2>
+          </div>
+          <p class="text-xs text-[#8a6816] font-medium">
+            ※ AT中が入力済み（「0」含む）なら総回転数、未入力なら通常時回転数を分母にします
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bellNormal" class="block text-sm font-semibold text-[#4a3525] mb-1.5">共通ベル（通常時）</label>
+            <input id="bellNormal" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
+            <p id="err-bellNormal" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
+          </div>
+          <div>
+            <label for="bellAt" class="block text-sm font-semibold text-[#4a3525] mb-1.5">共通ベル（AT中）</label>
+            <input id="bellAt" type="text" inputmode="numeric" placeholder="未入力（0回なら 0 と入力）" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
+            <p id="err-bellAt" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ⑤⑥⑦ 変換高確・CZ当選 関連 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+        <!-- ⑤ 弱リコリス目からの変換高確移行 -->
+        <section class="wood-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-accent-olive flex flex-col">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-accent-olive text-white text-xs font-bold">5</span>
+            <h2 class="text-sm sm:text-base font-bold text-[#2e2119]">弱リコリス目からの<br />変換高確移行</h2>
+          </div>
+          <p class="text-[11px] text-[#6e5e53] mb-4 leading-relaxed">
+            抽選結果を確認できた機会だけを入力してください。結果不明・観測不能だったケースは分母に含めないでください。
+          </p>
+          <div class="grid grid-cols-2 gap-3 mt-auto">
+            <div>
+              <label for="weakTrials" class="block text-xs font-semibold text-[#4a3525] mb-1.5">抽選機会数</label>
+              <input id="weakTrials" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3 py-3 text-base font-medium" />
+              <p id="err-weakTrials" class="hidden mt-1 text-xs text-accent-crimson font-medium"></p>
+            </div>
+            <div>
+              <label for="weakWins" class="block text-xs font-semibold text-[#4a3525] mb-1.5">移行成功回数</label>
+              <input id="weakWins" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3 py-3 text-base font-medium" />
+              <p id="err-weakWins" class="hidden mt-1 text-xs text-accent-crimson font-medium"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ⑥ 150G到達時の変換高確移行 -->
+        <section class="wood-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-accent-mustard flex flex-col">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-accent-mustard text-[#2e2119] text-xs font-bold">6</span>
+            <h2 class="text-sm sm:text-base font-bold text-[#2e2119]">150G到達時の<br />変換高確移行</h2>
+          </div>
+          <p class="text-[11px] text-[#6e5e53] mb-4 leading-relaxed">
+            1回の抽選機会は、1回の独立した通常時スタートにおける150G到達時の抽選とします。同じ通常時スタート中の複数回の到達を重複して数えないでください。
+          </p>
+          <div class="grid grid-cols-2 gap-3 mt-auto">
+            <div>
+              <label for="g150Trials" class="block text-xs font-semibold text-[#4a3525] mb-1.5">抽選機会数</label>
+              <input id="g150Trials" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3 py-3 text-base font-medium" />
+              <p id="err-g150Trials" class="hidden mt-1 text-xs text-accent-crimson font-medium"></p>
+            </div>
+            <div>
+              <label for="g150Wins" class="block text-xs font-semibold text-[#4a3525] mb-1.5">移行成功回数</label>
+              <input id="g150Wins" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3 py-3 text-base font-medium" />
+              <p id="err-g150Wins" class="hidden mt-1 text-xs text-accent-crimson font-medium"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ⑦ 400G到達時のCZ当選 -->
+        <section class="wood-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-accent-navy flex flex-col">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-accent-navy text-white text-xs font-bold">7</span>
+            <h2 class="text-sm sm:text-base font-bold text-[#2e2119]">400G到達時の<br />CZ当選</h2>
+          </div>
+          <p class="text-[11px] text-[#6e5e53] mb-4 leading-relaxed">
+            400G到達時のCZ抽選結果を確認できた機会だけを分母に含めてください。
+          </p>
+          <div class="grid grid-cols-2 gap-3 mt-auto">
+            <div>
+              <label for="g400Trials" class="block text-xs font-semibold text-[#4a3525] mb-1.5">抽選機会数</label>
+              <input id="g400Trials" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3 py-3 text-base font-medium" />
+              <p id="err-g400Trials" class="hidden mt-1 text-xs text-accent-crimson font-medium"></p>
+            </div>
+            <div>
+              <label for="g400Wins" class="block text-xs font-semibold text-[#4a3525] mb-1.5">CZ当選回数</label>
+              <input id="g400Wins" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3 py-3 text-base font-medium" />
+              <p id="err-g400Wins" class="hidden mt-1 text-xs text-accent-crimson font-medium"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- アクションボタン -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+        <button type="submit" id="estimateBtn"
+          class="w-full sm:w-auto sm:min-w-[260px] px-8 py-3.5 rounded-xl font-bold text-base text-white bg-gradient-to-b from-accent-crimson to-accent-crimsonDark border border-[#4a3525]/25 shadow-md shadow-[#4a3525]/20 hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer">
+          設定を予想する
+        </button>
+        <button type="button" id="resetBtn"
+          class="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-sm text-[#4a3525] bg-white border border-[#4a3525]/35 hover:bg-[#f2ece4] hover:border-[#4a3525]/60 active:scale-[0.98] transition-all cursor-pointer shadow-sm">
+          入力内容をリセット
+        </button>
+      </div>
+    </form>
+
+    <!-- 推測結果エリア（フォームの直下に表示） -->
+    <div id="resultsContainer" class="hidden mt-8 sm:mt-10 pt-8 border-t-2 border-[#4a3525]/20 space-y-6">
+      <!-- JavaScriptで動的に最新の推測結果を描画（前回の結果を完全に置換） -->
+    </div>
+
+    <!-- フッター -->
+    <footer class="mt-12 pt-5 border-t border-[#4a3525]/15 text-center text-xs text-[#6e5e53] space-y-1">
+      <p>※ 本ツールで使用している設定別数値は暫定解析データであり、推測確率は実際の設定と一致することを保証しません。</p>
+      <p class="text-[#8f7f73]">Light Walnut Cafe Edition — Statistical Setting Estimator</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. 設定別解析数値（暫定解析データ）
+      // ============================================================
+      const SETTINGS = [1, 2, 3, 4, 5, 6];
+
+      const SPECS = {
+        cz: {
+          label: 'CZ合算確率',
+          denoms: [198.7, 196.9, 191.3, 183.3, 175.9, 169.4],
+          type: 'poisson'
+        },
+        at: {
+          label: 'AT初当たり確率',
+          denoms: [328.8, 323.4, 312.1, 288.3, 271.6, 256.7],
+          type: 'poisson'
+        },
+        fl: {
+          label: 'FIRST LYCORIS出現確率',
+          denoms: [3965.0, 3706.6, 3107.3, 2925.9, 2425.8, 2084.8],
+          type: 'poisson'
+        },
+        direct: {
+          label: 'AT直撃確率',
+          denoms: [22429.5, 19006.5, 15454.1, 10809.3, 7809.6, 6263.7],
+          type: 'poisson'
+        },
+        bell: {
+          label: '共通ベル確率',
+          denoms: [95.8, 95.8, 95.8, 87.6, 83.2, 79.1],
+          type: 'poisson'
+        },
+        weak: {
+          label: '弱リコリス目からの変換高確移行率',
+          probs: [0.383, 0.383, 0.391, 0.410, 0.430, 0.449],
+          type: 'binomial'
+        },
+        g150: {
+          label: '150G到達時の変換高確移行率',
+          probs: [0.500, 0.500, 0.500, 0.547, 0.586, 0.625],
+          type: 'binomial'
+        },
+        g400: {
+          label: '400G到達時のCZ当選率',
+          probs: [0.109, 0.117, 0.145, 0.168, 0.195, 0.254],
+          type: 'binomial'
+        }
+      };
+
+      // 設定別のテーマカラー配色（グラフ・バッジ用）
+      const SETTING_COLORS = {
+        1: { bar: '#8a7a6e', text: '#55473d', badge: 'bg-[#f3eee8] text-[#55473d] border-[#cbbcb0]' },
+        2: { bar: '#6e5d52', text: '#4a3525', badge: 'bg-[#ede5dc] text-[#4a3525] border-[#bfa999]' },
+        3: { bar: '#7a8c55', text: '#4d5c2f', badge: 'bg-[#eef2e6] text-[#4d5c2f] border-[#b7c49b]' },
+        4: { bar: '#a65d4e', text: '#7d3a2c', badge: 'bg-[#f6eae7] text-[#7d3a2c] border-[#d6ada4]' },
+        5: { bar: '#2b5b84', text: '#1f4463', badge: 'bg-[#e6eef5] text-[#1f4463] border-[#9bbad4]' },
+        6: { bar: '#d9383a', text: '#a31f21', badge: 'bg-[#fceaea] text-[#a31f21] border-[#e8a2a3]' }
+      };
+
+      // 入力フィールド定義
+      const FIELD_DEFS = [
+        { id: 'totalGames', label: '総回転数（G）' },
+        { id: 'normalGames', label: '通常時回転数（G）' },
+        { id: 'obEntries', label: 'OPPOSITE BATTLE突入回数' },
+        { id: 'obWins', label: 'OPPOSITE BATTLE成功回数' },
+        { id: 'flEntries', label: 'FIRST LYCORIS突入回数' },
+        { id: 'flWins', label: 'FIRST LYCORIS成功回数' },
+        { id: 'atDirect', label: 'AT直撃回数' },
+        { id: 'bellNormal', label: '共通ベル（通常時）' },
+        { id: 'bellAt', label: '共通ベル（AT中）' },
+        { id: 'weakTrials', label: '弱リコリス目・抽選機会数' },
+        { id: 'weakWins', label: '弱リコリス目・移行成功回数' },
+        { id: 'g150Trials', label: '150G到達時・抽選機会数' },
+        { id: 'g150Wins', label: '150G到達時・移行成功回数' },
+        { id: 'g400Trials', label: '400G到達時・抽選機会数' },
+        { id: 'g400Wins', label: '400G到達時・CZ当選回数' }
+      ];
+
+      // DOM参照
+      const form = document.getElementById('estimatorForm');
+      const resetBtn = document.getElementById('resetBtn');
+      const errorSummary = document.getElementById('errorSummary');
+      const errorSummaryList = document.getElementById('errorSummaryList');
+      const resultsContainer = document.getElementById('resultsContainer');
+
+      // ============================================================
+      // 2. ユーティリティ関数
+      // ============================================================
+
+      /** 全角数字を半角に変換し、前後の空白を除去 */
+      function normalizeInput(str) {
+        return String(str)
+          .replace(/[０-９]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+          .trim();
+      }
+
+      /** 入力値のパース（空文字は null、0以上の整数はその数値、それ以外は { error }） */
+      function parseNonNegativeInt(raw) {
+        const cleaned = normalizeInput(raw);
+        if (cleaned === '') {
+          return { isEmpty: true, value: null, error: null };
+        }
+        // 負数・小数・文字を厳密に弾く
+        if (!/^\d+$/.test(cleaned)) {
+          return {
+            isEmpty: false,
+            value: null,
+            error: '0以上の整数を入力してください（負数・小数・記号は不可）。'
+          };
+        }
+        const num = Number(cleaned);
+        if (!Number.isSafeInteger(num) || num < 0) {
+          return {
+            isEmpty: false,
+            value: null,
+            error: '有効な0以上の整数を入力してください。'
+          };
+        }
+        return { isEmpty: false, value: num, error: null };
+      }
+
+      /** ポアソン分布の対数尤度（設定間で共通の -ln(k!) は省略） */
+      function logLikelihoodPoisson(k, n, denom) {
+        const p = 1 / denom;
+        const lambda = n * p;
+        return k * Math.log(lambda) - lambda;
+      }
+
+      /** 二項分布の対数尤度（設定間で共通の ln(C(n,k)) は省略） */
+      function logLikelihoodBinomial(k, n, p) {
+        return k * Math.log(p) + (n - k) * Math.log(1 - p);
+      }
+
+      /** log-sum-exp法で設定1〜6の対数尤度を事後確率(%)に正規化 */
+      function normalizeLogLikelihoods(logLikes) {
+        const maxLL = Math.max(...logLikes);
+        const exps = logLikes.map((ll) => Math.exp(ll - maxLL));
+        const sumExp = exps.reduce((acc, v) => acc + v, 0);
+        return exps.map((e) => (e / sumExp) * 100);
+      }
+
+      /** 表示フォーマット：数値または「未入力」 */
+      function fmtInt(val, suffix = '') {
+        return val === null ? '<span class="text-[#9e9086] italic">未入力</span>' : `${val.toLocaleString()}${suffix}`;
+      }
+
+      /** 確率表示（1/X.X） */
+      function fmtOdds(count, denom) {
+        if (count === null || denom === null || denom <= 0) return '算出不可';
+        if (count === 0) return '0 / ' + denom.toLocaleString() + 'G';
+        return `1/${(denom / count).toFixed(1)}`;
+      }
+
+      /** パーセント表示 */
+      function fmtPct(wins, trials) {
+        if (wins === null || trials === null || trials <= 0) return '算出不可';
+        return `${((wins / trials) * 100).toFixed(1)}%`;
+      }
+
+      // ============================================================
+      // 3. エラー表示のクリア・設定
+      // ============================================================
+
+      function clearErrors() {
+        errorSummary.classList.add('hidden');
+        errorSummaryList.innerHTML = '';
+        FIELD_DEFS.forEach(({ id }) => {
+          const inputEl = document.getElementById(id);
+          const errEl = document.getElementById(`err-${id}`);
+          inputEl.classList.remove('input-error');
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+        });
+      }
+
+      function showErrors(errors) {
+        errorSummaryList.innerHTML = '';
+        errors.forEach(({ fieldId, label, message }) => {
+          const li = document.createElement('li');
+          li.textContent = `${label}：${message}`;
+          errorSummaryList.appendChild(li);
+
+          if (fieldId) {
+            const inputEl = document.getElementById(fieldId);
+            const errEl = document.getElementById(`err-${fieldId}`);
+            if (inputEl) inputEl.classList.add('input-error');
+            if (errEl) {
+              errEl.textContent = message;
+              errEl.classList.remove('hidden');
+            }
+          }
+        });
+        errorSummary.classList.remove('hidden');
+        errorSummary.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      // ============================================================
+      // 4. バリデーション & 推測計算
+      // ============================================================
+
+      function runEstimation(event) {
+        event.preventDefault();
+        clearErrors();
+
+        // 毎回フォームから最新値を新規取得（前回状態は一切引き継がない）
+        const vals = {};
+        const errors = [];
+
+        FIELD_DEFS.forEach(({ id, label }) => {
+          const raw = document.getElementById(id).value;
+          const parsed = parseNonNegativeInt(raw);
+          if (parsed.error) {
+            errors.push({ fieldId: id, label, message: parsed.error });
+            vals[id] = null;
+          } else {
+            vals[id] = parsed.value; // 未入力は null、0回は 0
+          }
+        });
+
+        // 論理整合性チェック（両方とも入力済みの場合のみ）
+        if (vals.totalGames !== null && vals.normalGames !== null && vals.normalGames > vals.totalGames) {
+          errors.push({
+            fieldId: 'normalGames',
+            label: '通常時回転数（G）',
+            message: `総回転数（${vals.totalGames.toLocaleString()}G）以下にしてください。`
+          });
+        }
+        if (vals.obEntries !== null && vals.obWins !== null && vals.obWins > vals.obEntries) {
+          errors.push({
+            fieldId: 'obWins',
+            label: 'OPPOSITE BATTLE成功回数',
+            message: `突入回数（${vals.obEntries.toLocaleString()}回）以下にしてください。`
+          });
+        }
+        if (vals.flEntries !== null && vals.flWins !== null && vals.flWins > vals.flEntries) {
+          errors.push({
+            fieldId: 'flWins',
+            label: 'FIRST LYCORIS成功回数',
+            message: `突入回数（${vals.flEntries.toLocaleString()}回）以下にしてください。`
+          });
+        }
+        if (vals.weakTrials !== null && vals.weakWins !== null && vals.weakWins > vals.weakTrials) {
+          errors.push({
+            fieldId: 'weakWins',
+            label: '弱リコリス目・移行成功回数',
+            message: `抽選機会数（${vals.weakTrials.toLocaleString()}回）以下にしてください。`
+          });
+        }
+        if (vals.g150Trials !== null && vals.g150Wins !== null && vals.g150Wins > vals.g150Trials) {
+          errors.push({
+            fieldId: 'g150Wins',
+            label: '150G到達時・移行成功回数',
+            message: `抽選機会数（${vals.g150Trials.toLocaleString()}回）以下にしてください。`
+          });
+        }
+        if (vals.g400Trials !== null && vals.g400Wins !== null && vals.g400Wins > vals.g400Trials) {
+          errors.push({
+            fieldId: 'g400Wins',
+            label: '400G到達時・CZ当選回数',
+            message: `抽選機会数（${vals.g400Trials.toLocaleString()}回）以下にしてください。`
+          });
+        }
+
+        if (errors.length > 0) {
+          showErrors(errors);
+          return;
+        }
+
+        // CZ合計回数・AT初当たり回数の内部計算（4項目確定時 or 各2項目確定時）
+        const czTotal = (vals.obEntries !== null && vals.flEntries !== null)
+          ? vals.obEntries + vals.flEntries
+          : null;
+        const atTotal = (vals.obWins !== null && vals.flWins !== null)
+          ? vals.obWins + vals.flWins
+          : null;
+
+        // 共通ベルの計算対象決定
+        // AT中共通ベルが入力済み（「0回」含む）なら総回転数、未入力なら通常時回転数
+        const bellAtEntered = vals.bellAt !== null;
+        let bellSum = null;
+        let bellDenom = null;
+        let bellModeLabel = '';
+
+        if (bellAtEntered) {
+          bellModeLabel = '通常時＋AT中（分母：総回転数）';
+          if (vals.bellNormal !== null) {
+            bellSum = vals.bellNormal + vals.bellAt;
+          }
+          bellDenom = vals.totalGames;
+        } else {
+          bellModeLabel = '通常時のみ（分母：通常時回転数）';
+          bellSum = vals.bellNormal;
+          bellDenom = vals.normalGames;
+        }
+
+        // 各設定1〜6の対数尤度をゼロから累積（事前確率は均等1/6なので定数は省略可）
+        const totalLogLikes = [0, 0, 0, 0, 0, 0];
+        const usedItems = [];
+        const unusedItems = [];
+
+        // ① CZ合算確率
+        if (czTotal !== null && vals.normalGames !== null && vals.normalGames > 0) {
+          const ll = SPECS.cz.denoms.map((d) => logLikelihoodPoisson(czTotal, vals.normalGames, d));
+          ll.forEach((v, i) => totalLogLikes[i] += v);
+          usedItems.push({
+            key: 'cz',
+            name: 'CZ合算確率',
+            method: 'ポアソン分布',
+            actual: `${czTotal}回 / ${vals.normalGames.toLocaleString()}G（${fmtOdds(czTotal, vals.normalGames)}）`,
+            ll,
+            specType: 'denom',
+            specs: SPECS.cz.denoms,
+            note: 'OPPOSITE BATTLE突入＋FIRST LYCORIS突入の合計値を使用'
+          });
+        } else {
+          unusedItems.push({
+            name: 'CZ合算確率',
+            reason: (czTotal === null)
+              ? 'OPPOSITE BATTLE突入またはFIRST LYCORIS突入が未入力のため計算対象外'
+              : '通常時回転数が未入力または0Gのため計算対象外'
+          });
+        }
+
+        // ② FIRST LYCORIS出現確率
+        if (vals.flEntries !== null && vals.normalGames !== null && vals.normalGames > 0) {
+          const ll = SPECS.fl.denoms.map((d) => logLikelihoodPoisson(vals.flEntries, vals.normalGames, d));
+          ll.forEach((v, i) => totalLogLikes[i] += v);
+          usedItems.push({
+            key: 'fl',
+            name: 'FIRST LYCORIS出現確率',
+            method: 'ポアソン分布',
+            actual: `${vals.flEntries}回 / ${vals.normalGames.toLocaleString()}G（${fmtOdds(vals.flEntries, vals.normalGames)}）`,
+            ll,
+            specType: 'denom',
+            specs: SPECS.fl.denoms,
+            note: 'AT初当たり確率とは独立して尤度を算出・反映'
+          });
+        } else {
+          unusedItems.push({
+            name: 'FIRST LYCORIS出現確率',
+            reason: (vals.flEntries === null)
+              ? 'FIRST LYCORIS突入回数が未入力のため計算対象外'
+              : '通常時回転数が未入力または0Gのため計算対象外'
+          });
+        }
+
+        // ③ AT初当たり確率
+        if (atTotal !== null && vals.normalGames !== null && vals.normalGames > 0) {
+          const ll = SPECS.at.denoms.map((d) => logLikelihoodPoisson(atTotal, vals.normalGames, d));
+          ll.forEach((v, i) => totalLogLikes[i] += v);
+          usedItems.push({
+            key: 'at',
+            name: 'AT初当たり確率',
+            method: 'ポアソン分布',
+            actual: `${atTotal}回 / ${vals.normalGames.toLocaleString()}G（${fmtOdds(atTotal, vals.normalGames)}）`,
+            ll,
+            specType: 'denom',
+            specs: SPECS.at.denoms,
+            note: 'OPPOSITE BATTLE成功＋FIRST LYCORIS成功の自動計算値を使用（FIRST LYCORIS出現確率とは独立に算出・反映）'
+          });
+        } else {
+          unusedItems.push({
+            name: 'AT初当たり確率',
+            reason: (atTotal === null)
+              ? 'OPPOSITE BATTLE成功またはFIRST LYCORIS成功が未入力のため計算対象外'
+              : '通常時回転数が未入力または0Gのため計算対象外'
+          });
+        }
+
+        // ④ AT直撃確率
+        if (vals.atDirect !== null && vals.normalGames !== null && vals.normalGames > 0) {
+          const ll = SPECS.direct.denoms.map((d) => logLikelihoodPoisson(vals.atDirect, vals.normalGames, d));
+          ll.forEach((v, i) => totalLogLikes[i] += v);
+          usedItems.push({
+            key: 'direct',
+            name: 'AT直撃確率',
+            method: 'ポアソン分布',
+            actual: `${vals.atDirect}回 / ${vals.normalGames.toLocaleString()}G（${fmtOdds(vals.atDirect, vals.normalGames)}）`,
+            ll,
+            specType: 'denom',
+            specs: SPECS.direct.denoms,
+            note: '設定差が大きい最重要指標のひとつ'
+          });
+        } else {
+          unusedItems.push({
+            name: 'AT直撃確率',
+            reason: (vals.atDirect === null)
+              ? 'AT直撃回数が未入力のため計算対象外'
+              : '通常時回転数が未入力または0Gのため計算対象外'
+          });
+        }
+
+        // ⑤ 共通ベル確率
+        if (bellSum !== null && bellDenom !== null && bellDenom > 0) {
+          const ll = SPECS.bell.denoms.map((d) => logLikelihoodPoisson(bellSum, bellDenom, d));
+          ll.forEach((v, i) => totalLogLikes[i] += v);
+          usedItems.push({
+            key: 'bell',
+            name: '共通ベル確率',
+            method: 'ポアソン分布',
+            actual: `${bellSum}回 / ${bellDenom.toLocaleString()}G（${fmtOdds(bellSum, bellDenom)}）`,
+            ll,
+            specType: 'denom',
+            specs: SPECS.bell.denoms,
+            note: `計算範囲：${bellModeLabel}`
+          });
+        } else {
+          unusedItems.push({
+            name: '共通ベル確率',
+            reason: (vals.bellNormal === null)
+              ? '通常時共通ベル回数が未入力のため計算対象外'
+              : (bellAtEntered
+                  ? 'AT中共通ベル入力済みのため総回転数が必要ですが、未入力または0Gのため計算対象外'
+                  : 'AT中共通ベル未入力のため通常時回転数が必要ですが、未入力または0Gのため計算対象外')
+          });
+        }
+
+        // ⑥ 弱リコリス目からの変換高確移行
+        if (vals.weakTrials !== null && vals.weakTrials > 0 && vals.weakWins !== null) {
+          const ll = SPECS.weak.probs.map((p) => logLikelihoodBinomial(vals.weakWins, vals.weakTrials, p));
+          ll.forEach((v, i) => totalLogLikes[i] += v);
+          usedItems.push({
+            key: 'weak',
+            name: '弱リコリス目からの変換高確移行',
+            method: '二項分布',
+            actual: `${vals.weakWins} / ${vals.weakTrials}（${fmtPct(vals.weakWins, vals.weakTrials)}）`,
+            ll,
+            specType: 'prob',
+            specs: SPECS.weak.probs,
+            note: '確認済みの抽選機会のみを対象とした二項分布計算'
+          });
+        } else {
+          unusedItems.push({
+            name: '弱リコリス目からの変換高確移行',
+            reason: '抽選機会数（1以上）または移行成功回数が未入力のため計算対象外'
+          });
+        }
+
+        // ⑦ 150G到達時の変換高確移行
+        if (vals.g150Trials !== null && vals.g150Trials > 0 && vals.g150Wins !== null) {
+          const ll = SPECS.g150.probs.map((p) => logLikelihoodBinomial(vals.g150Wins, vals.g150Trials, p));
+          ll.forEach((v, i) => totalLogLikes[i] += v);
+          usedItems.push({
+            key: 'g150',
+            name: '150G到達時の変換高確移行',
+            method: '二項分布',
+            actual: `${vals.g150Wins} / ${vals.g150Trials}（${fmtPct(vals.g150Wins, vals.g150Trials)}）`,
+            ll,
+            specType: 'prob',
+            specs: SPECS.g150.probs,
+            note: '独立した通常時スタートごとの150G到達抽選'
+          });
+        } else {
+          unusedItems.push({
+            name: '150G到達時の変換高確移行',
+            reason: '抽選機会数（1以上）または移行成功回数が未入力のため計算対象外'
+          });
+        }
+
+        // ⑧ 400G到達時のCZ当選
+        if (vals.g400Trials !== null && vals.g400Trials > 0 && vals.g400Wins !== null) {
+          const ll = SPECS.g400.probs.map((p) => logLikelihoodBinomial(vals.g400Wins, vals.g400Trials, p));
+          ll.forEach((v, i) => totalLogLikes[i] += v);
+          usedItems.push({
+            key: 'g400',
+            name: '400G到達時のCZ当選',
+            method: '二項分布',
+            actual: `${vals.g400Wins} / ${vals.g400Trials}（${fmtPct(vals.g400Wins, vals.g400Trials)}）`,
+            ll,
+            specType: 'prob',
+            specs: SPECS.g400.probs,
+            note: '確認済みの400G到達抽選のみを対象とした二項分布計算'
+          });
+        } else {
+          unusedItems.push({
+            name: '400G到達時のCZ当選',
+            reason: '抽選機会数（1以上）またはCZ当選回数が未入力のため計算対象外'
+          });
+        }
+
+        // 正規化（推測確率 %）
+        const probs = usedItems.length > 0
+          ? normalizeLogLikelihoods(totalLogLikes)
+          : [100 / 6, 100 / 6, 100 / 6, 100 / 6, 100 / 6, 100 / 6];
+
+        // 結果を描画（前回の結果を完全に置き換える）
+        renderResults({
+          vals,
+          czTotal,
+          atTotal,
+          bellSum,
+          bellDenom,
+          bellAtEntered,
+          bellModeLabel,
+          probs,
+          totalLogLikes,
+          usedItems,
+          unusedItems
+        });
+      }
+
+      // ============================================================
+      // 5. 推測結果の描画
+      // ============================================================
+
+      function renderResults(data) {
+        const {
+          vals, czTotal, atTotal, bellSum, bellDenom, bellAtEntered, bellModeLabel,
+          probs, totalLogLikes, usedItems, unusedItems
+        } = data;
+
+        const maxProb = Math.max(...probs);
+        const topIndices = probs
+          .map((p, i) => (Math.abs(p - maxProb) < 1e-9 ? i : -1))
+          .filter((i) => i !== -1);
+        const topIdx = topIndices[topIndices.length - 1];
+        const topSetting = SETTINGS[topIdx];
+        const topText = topIndices.length === 6
+          ? '均等（判定材料なし）'
+          : topIndices.map((i) => `設定${SETTINGS[i]}`).join('・');
+
+        // 合計が100.0%になるよう表示用の丸め値を調整
+        const rounded = probs.map((p) => Number(p.toFixed(1)));
+        const diff = Number((100.0 - rounded.reduce((a, b) => a + b, 0)).toFixed(1));
+        rounded[topIdx] = Number((rounded[topIdx] + diff).toFixed(1));
+
+        // 信頼性評価
+        const totalG = vals.totalGames ?? 0;
+        let reliabilityLabel = '';
+        let reliabilityClass = '';
+        let reliabilityComment = '';
+
+        if (usedItems.length === 0) {
+          reliabilityLabel = '算出不可（有効データなし）';
+          reliabilityClass = 'bg-[#f3eee8] text-[#55473d] border-[#cbbcb0]';
+          reliabilityComment = '推測計算に使用できる有効な項目がまだ入力されていません。事前確率（各16.7%）のまま表示しています。';
+        } else if (totalG >= 8000) {
+          reliabilityLabel = '高（十分なサンプル数：8,000G以上）';
+          reliabilityClass = 'bg-[#eef2e6] text-[#4d5c2f] border-[#9fb07d]';
+          reliabilityComment = '総回転数が8,000Gに到達しており、統計的な土台として十分なサンプル数があります。ただし、暫定解析数値の不確実性や引きによる偏りの可能性があるため、断定はできません。';
+        } else if (totalG >= 4000) {
+          reliabilityLabel = '中（発展途上：4,000G〜7,999G）';
+          reliabilityClass = 'bg-[#fdf5e0] text-[#8a6816] border-[#e0b44c]';
+          reliabilityComment = '一定の方向性は見えてくる回転数ですが、AT直撃やFIRST LYCORISなどの分母が大きい項目は上下にブレやすい段階です。総回転数8,000G以上を目安に継続観測を推奨します。';
+        } else if (totalG > 0) {
+          reliabilityLabel = '低（サンプル不足：4,000G未満）';
+          reliabilityClass = 'bg-[#fceaea] text-[#a31f21] border-[#e8a2a3]';
+          reliabilityComment = '総回転数が少なく、わずかなヒキの偏りで推測確率が大きく傾く可能性があります。推測確率が高く表示されても信頼性が高いと断定しないでください。';
+        } else {
+          reliabilityLabel = '低（総回転数未入力）';
+          reliabilityClass = 'bg-[#fdf5e0] text-[#8a6816] border-[#e0b44c]';
+          reliabilityComment = '総回転数が未入力（または0G）のため、全体サンプル量の十分な評価ができません。変換高確などの抽選回数のみで推測している場合は特に注意が必要です。';
+        }
+
+        // ① 設定推測結果 HTML
+        const barsHtml = SETTINGS.map((s, i) => {
+          const isTop = topIndices.includes(i) && usedItems.length > 0;
+          const color = SETTING_COLORS[s];
+          const pct = rounded[i];
+          return `
+            <div class="flex items-center gap-3 p-2.5 rounded-xl ${isTop ? 'bg-[#f6f1ea] border border-[#4a3525]/35 shadow-sm' : 'bg-[#faf8f5] border border-transparent'}">
+              <div class="w-16 flex-shrink-0">
+                <span class="inline-flex items-center justify-center w-full py-1 rounded-lg text-xs sm:text-sm font-bold border ${color.badge}">
+                  設定${s}
+                </span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="w-full h-5 sm:h-6 bg-[#ebe4da] rounded-lg overflow-hidden border border-[#4a3525]/10">
+                  <div class="bar-fill h-full rounded-lg" style="width: ${Math.max(pct, 0)}%; background-color: ${color.bar};"></div>
+                </div>
+              </div>
+              <div class="w-16 sm:w-20 text-right flex-shrink-0 font-bold text-sm sm:text-base ${isTop ? 'text-accent-crimson' : 'text-[#2e2119]'}">
+                ${pct.toFixed(1)}%
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // ② 設定別の評価 HTML
+        const evalRowsHtml = SETTINGS.map((s, i) => {
+          const pct = rounded[i];
+          let fit = '低';
+          let fitBadge = 'bg-[#f3eee8] text-[#6e5e53] border-[#d6cbc0]';
+          let comment = '';
+
+          if (usedItems.length === 0) {
+            fit = '—';
+            comment = '有効データがないため評価できません。';
+          } else if (pct >= 30) {
+            fit = '高';
+            fitBadge = 'bg-[#fceaea] text-[#a31f21] border-[#e8a2a3]';
+            comment = '入力データ全体とよく整合しており、有力な候補です。';
+          } else if (pct >= 15) {
+            fit = '中';
+            fitBadge = 'bg-[#fdf5e0] text-[#8a6816] border-[#e0b44c]';
+            comment = '十分な可能性が残る範囲です。今後のサンプル追加で変動し得ます。';
+          } else if (pct >= 5) {
+            fit = 'やや低';
+            fitBadge = 'bg-[#e6eef5] text-[#1f4463] border-[#9bbad4]';
+            comment = '実測値とのズレが見られますが、ヒキの範囲で起こり得る水準です。';
+          } else {
+            fit = '低';
+            fitBadge = 'bg-[#f3eee8] text-[#6e5e53] border-[#d6cbc0]';
+            comment = '現在の入力データからは可能性が低めと推測されます。';
+          }
+
+          return `
+            <tr class="border-b border-[#4a3525]/10 last:border-b-0">
+              <td class="py-3 px-3 font-bold text-[#2e2119] whitespace-nowrap">設定${s}</td>
+              <td class="py-3 px-3 text-right font-semibold text-[#2e2119] whitespace-nowrap">${pct.toFixed(1)}%</td>
+              <td class="py-3 px-3 text-center whitespace-nowrap">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold border ${fitBadge}">${fit}</span>
+              </td>
+              <td class="py-3 px-3 text-xs sm:text-sm text-[#55473d]">${comment}</td>
+            </tr>
+          `;
+        }).join('');
+
+        // ④ 推測の根拠（使用した項目）HTML
+        const usedReasonsHtml = usedItems.length > 0
+          ? usedItems.map((item) => {
+              const bestIdx = item.ll.indexOf(Math.max(...item.ll));
+              const bestSetting = SETTINGS[bestIdx];
+              const topSpecStr = item.specType === 'denom'
+                ? `1/${item.specs[topIdx].toFixed(1)}`
+                : `${(item.specs[topIdx] * 100).toFixed(1)}%`;
+              const bestSpecStr = item.specType === 'denom'
+                ? `1/${item.specs[bestIdx].toFixed(1)}`
+                : `${(item.specs[bestIdx] * 100).toFixed(1)}%`;
+
+              return `
+                <div class="p-3.5 rounded-xl bg-[#faf8f5] border border-[#4a3525]/15">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <div class="font-bold text-sm text-[#2e2119]">${item.name}</div>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-white text-[#5c4033] font-medium border border-[#4a3525]/20">${item.method}</span>
+                  </div>
+                  <div class="text-xs text-[#4a3525] mb-1">
+                    実測値：<span class="font-bold text-[#2e2119]">${item.actual}</span>
+                  </div>
+                  <div class="text-xs text-[#55473d] space-y-0.5 leading-relaxed">
+                    <div>・最有力（${topText}）の解析値：<span class="text-[#2e2119] font-semibold">${topSpecStr}</span> / この項目単体で最も近い設定：<span class="text-[#2e2119] font-semibold">設定${bestSetting}（${bestSpecStr}）</span></div>
+                    <div class="text-[#6e5e53]">・${item.note}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')
+          : '<p class="text-sm text-[#6e5e53]">現在、推測計算に使用された項目はありません。</p>';
+
+        const unusedReasonsHtml = unusedItems.length > 0
+          ? unusedItems.map((item) => `
+              <li class="text-xs text-[#55473d]">
+                <span class="font-semibold text-[#2e2119]">${item.name}</span>：${item.reason}
+              </li>
+            `).join('')
+          : '<li class="text-xs text-[#4d5c2f] font-medium">すべての解析項目が推測計算に使用されました。</li>';
+
+        // 結果エリア全体のHTMLを組み立てて置換
+        resultsContainer.innerHTML = `
+          <!-- ① 設定推測結果 -->
+          <section class="wood-card rounded-2xl p-4 sm:p-6 border-t-4 border-t-accent-crimson">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 pb-4 border-b border-[#4a3525]/15">
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-[#2e2119]">① 設定推測結果</h2>
+                <p class="text-xs text-[#6e5e53] mt-0.5">ベイズ推定（事前確率均等1/6・対数尤度・log-sum-exp正規化）による算出結果</p>
+              </div>
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#4a3525] text-white shadow-sm self-start sm:self-auto">
+                <span class="text-xs text-[#e8dfd3]">最有力設定</span>
+                <span class="text-lg sm:text-xl font-bold text-accent-mustard">${topText}</span>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              ${barsHtml}
+            </div>
+            <div class="mt-3 text-right text-xs text-[#6e5e53]">
+              合計：100.0%（丸め誤差は最有力設定で調整）
+            </div>
+          </section>
+
+          <!-- ② 設定別の評価 -->
+          <section class="wood-card rounded-2xl p-4 sm:p-6 border-t-4 border-t-accent-navy">
+            <h2 class="text-lg sm:text-xl font-bold text-[#2e2119] mb-4">② 設定別の評価</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b-2 border-[#4a3525]/20 text-xs text-[#4a3525] bg-[#faf8f5]">
+                    <th class="py-2.5 px-3">設定</th>
+                    <th class="py-2.5 px-3 text-right">推測確率</th>
+                    <th class="py-2.5 px-3 text-center">整合性</th>
+                    <th class="py-2.5 px-3">評価コメント</th>
+                  </tr>
+                </thead>
+                <tbody class="text-sm">
+                  ${evalRowsHtml}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ③ 入力データ一覧（自動計算値含む） -->
+          <section class="wood-card rounded-2xl p-4 sm:p-6 border-t-4 border-t-accent-mustard">
+            <h2 class="text-lg sm:text-xl font-bold text-[#2e2119] mb-4">③ 入力データ一覧</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+
+              <div class="p-3.5 rounded-xl bg-[#faf8f5] border border-[#4a3525]/15 space-y-2">
+                <div class="font-bold text-[#4a3525] text-xs tracking-wider mb-1">回転数</div>
+                <div class="flex justify-between"><span class="text-[#55473d]">総回転数</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.totalGames, ' G')}</span></div>
+                <div class="flex justify-between"><span class="text-[#55473d]">通常時回転数</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.normalGames, ' G')}</span></div>
+
+                <div class="font-bold text-[#4a3525] text-xs tracking-wider pt-2 mb-1 border-t border-[#4a3525]/15">CZ関連・入力値</div>
+                <div class="flex justify-between"><span class="text-[#55473d]">OPPOSITE BATTLE 突入</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.obEntries, ' 回')}</span></div>
+                <div class="flex justify-between"><span class="text-[#55473d]">OPPOSITE BATTLE 成功</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.obWins, ' 回')}</span></div>
+                <div class="flex justify-between"><span class="text-[#55473d]">FIRST LYCORIS 突入</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.flEntries, ' 回')}</span></div>
+                <div class="flex justify-between"><span class="text-[#55473d]">FIRST LYCORIS 成功</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.flWins, ' 回')}</span></div>
+
+                <div class="font-bold text-[#4a3525] text-xs tracking-wider pt-2 mb-1 border-t border-[#4a3525]/15">CZ関連・自動計算値</div>
+                <div class="flex justify-between"><span class="text-[#55473d]">CZ合計回数</span><span class="font-bold text-[#8a6816]">${czTotal === null ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${czTotal} 回（${fmtOdds(czTotal, vals.normalGames)}）`}</span></div>
+                <div class="flex justify-between"><span class="text-[#55473d]">AT初当たり回数</span><span class="font-bold text-[#8a6816]">${atTotal === null ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${atTotal} 回（${fmtOdds(atTotal, vals.normalGames)}）`}</span></div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[#faf8f5] border border-[#4a3525]/15 space-y-2">
+                <div class="font-bold text-[#4a3525] text-xs tracking-wider mb-1">AT関連</div>
+                <div class="flex justify-between"><span class="text-[#55473d]">AT直撃回数</span><span class="font-semibold text-[#2e2119]">${vals.atDirect === null ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${vals.atDirect} 回（${fmtOdds(vals.atDirect, vals.normalGames)}）`}</span></div>
+
+                <div class="font-bold text-[#4a3525] text-xs tracking-wider pt-2 mb-1 border-t border-[#4a3525]/15">小役関連（共通ベル）</div>
+                <div class="flex justify-between"><span class="text-[#55473d]">通常時 共通ベル</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.bellNormal, ' 回')}</span></div>
+                <div class="flex justify-between"><span class="text-[#55473d]">AT中 共通ベル</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.bellAt, ' 回')}</span></div>
+                <div class="flex justify-between"><span class="text-[#55473d]">共通ベル合計回数</span><span class="font-semibold text-[#2e2119]">${fmtInt(bellSum, ' 回')}</span></div>
+                <div class="flex justify-between"><span class="text-[#55473d]">計算対象回転数</span><span class="font-semibold text-[#2e2119]">${fmtInt(bellDenom, ' G')}</span></div>
+                <div class="flex justify-between"><span class="text-[#55473d]">共通ベル合算確率</span><span class="font-bold text-[#8a6816]">${fmtOdds(bellSum, bellDenom)}</span></div>
+
+                <div class="font-bold text-[#4a3525] text-xs tracking-wider pt-2 mb-1 border-t border-[#4a3525]/15">変換高確・CZ当選関連</div>
+                <div class="flex justify-between"><span class="text-[#55473d]">弱リコリス目</span><span class="font-semibold text-[#2e2119]">${(vals.weakWins === null || vals.weakTrials === null) ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${vals.weakWins} / ${vals.weakTrials}（${fmtPct(vals.weakWins, vals.weakTrials)}）`}</span></div>
+                <div class="flex justify-between"><span class="text-[#55473d]">150G到達時</span><span class="font-semibold text-[#2e2119]">${(vals.g150Wins === null || vals.g150Trials === null) ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${vals.g150Wins} / ${vals.g150Trials}（${fmtPct(vals.g150Wins, vals.g150Trials)}）`}</span></div>
+                <div class="flex justify-between"><span class="text-[#55473d]">400G到達時</span><span class="font-semibold text-[#2e2119]">${(vals.g400Wins === null || vals.g400Trials === null) ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${vals.g400Wins} / ${vals.g400Trials}（${fmtPct(vals.g400Wins, vals.g400Trials)}）`}</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ④ 設定推測の根拠 -->
+          <section class="wood-card rounded-2xl p-4 sm:p-6 border-t-4 border-t-accent-olive">
+            <h2 class="text-lg sm:text-xl font-bold text-[#2e2119] mb-3">④ 設定推測の根拠</h2>
+            <p class="text-xs text-[#55473d] mb-4 leading-relaxed">
+              計算に使用した各項目を以下に示します。FIRST LYCORIS出現確率とAT初当たり確率は、それぞれの対数尤度を独立して計算したうえで最終的な推測確率に反映しています。
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
+              ${usedReasonsHtml}
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#faf8f5] border border-[#4a3525]/15 mb-4">
+              <div class="text-xs font-bold text-[#4a3525] mb-1.5">推測計算に使用していない項目（参考情報）</div>
+              <ul class="list-disc list-inside space-y-1">
+                ${unusedReasonsHtml}
+              </ul>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#fdf8e8] border border-accent-mustard/60 text-xs text-[#4a3525] leading-relaxed space-y-1">
+              <div class="font-bold text-[#8a6816]">解析数値・計算対象に関する重要な注意点</div>
+              <div>・共通ベルの設定別確率と、通常時・AT中を合算した計算対象範囲（現在：${bellModeLabel}）が一致するかは検証事項です。</div>
+              <div>・本ツールで使用している設定別解析数値はすべて暫定解析データとして扱っています。</div>
+            </div>
+          </section>
+
+          <!-- ⑤ 推測の信頼性 -->
+          <section class="wood-card rounded-2xl p-4 sm:p-6 border-t-4 border-t-accent-terracotta">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-lg sm:text-xl font-bold text-[#2e2119]">⑤ 推測の信頼性</h2>
+              <span class="px-3 py-1 rounded-full text-xs font-bold border ${reliabilityClass}">${reliabilityLabel}</span>
+            </div>
+            <p class="text-sm text-[#4a3525] leading-relaxed mb-3">${reliabilityComment}</p>
+            <ul class="list-disc list-inside text-xs text-[#55473d] space-y-1 leading-relaxed">
+              <li>総回転数が <span class="text-[#2e2119] font-bold">8,000G</span> に到達したときに、統計的なサンプル数が十分にあると判断します。</li>
+              <li>サンプル数が少ない場合、推測確率に大きな偏りが出ても信頼性が高いとは断定できません。</li>
+              <li>使用している項目の独立性（例：CZ関連とAT初当たりの相関など）および解析値の確実性には限界があり、<span class="text-[#2e2119] font-bold">推測確率と実際の設定が一致する保証はありません。</span></li>
+            </ul>
+          </section>
+        `;
+
+        resultsContainer.classList.remove('hidden');
+        resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // ============================================================
+      // 6. リセット処理
+      // ============================================================
+
+      function resetAll() {
+        FIELD_DEFS.forEach(({ id }) => {
+          document.getElementById(id).value = '';
+        });
+        clearErrors();
+        resultsContainer.innerHTML = '';
+        resultsContainer.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // イベント登録
+      form.addEventListener('submit', runEstimation);
+      resetBtn.addEventListener('click', resetAll);
+    })();
+  </script>
+</body>
+</html>
