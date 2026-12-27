@@ -17,30 +17,15 @@
         extend: {
           colors: {
             walnut: {
-              950: '#16100e',
-              900: '#1f1714',
-              850: '#261d18',
-              800: '#2a201b',
-              700: '#382b24',
-              600: '#4a3a30',
-              500: '#655043',
-            },
-            brass: {
-              300: '#e2cba5',
-              400: '#c8a97e',
-              500: '#a98a5f',
-            },
-            cream: {
-              100: '#f5efe6',
-              200: '#e8dfd3',
-              300: '#d6cbc0',
-              400: '#b5a697',
+              900: '#2e2119',
+              800: '#4a3525',
+              700: '#5c4033',
+              600: '#6e5e53',
             },
             accent: {
               crimson: '#d9383a',
               crimsonDark: '#b32729',
               navy: '#2b5b84',
-              royal: '#4a89bd',
               terracotta: '#a65d4e',
               olive: '#7a8c55',
               mustard: '#e0b44c',
@@ -101,12 +86,6 @@
       color: #9e9086;
     }
 
-    /* スピンボタンの微調整 */
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-      opacity: 0.55;
-    }
-
     /* 横棒グラフのアニメーション */
     .bar-fill {
       transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -139,7 +118,7 @@
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#4a3525]/20 text-[#5c4033] text-xs font-semibold tracking-wider mb-3 shadow-sm">
             <span class="w-2 h-2 rounded-full bg-accent-crimson"></span>
-            <span class="w-2 h-2 rounded-full bg-accent-royal"></span>
+            <span class="w-2 h-2 rounded-full bg-accent-navy"></span>
             <span class="w-2 h-2 rounded-full bg-accent-olive"></span>
             <span class="w-2 h-2 rounded-full bg-accent-mustard"></span>
             <span class="ml-1">BAYESIAN SETTING ESTIMATOR</span>
@@ -170,47 +149,28 @@
       </div>
     </div>
 
-    <!-- 入力フォーム（再予想時も消去せず、常に同じフォームを維持） -->
+    <!-- 入力フォーム（表示順番：①→②→③→④→⑤→⑥→⑦） -->
     <form id="estimatorForm" novalidate class="space-y-5">
 
-      <!-- 上段グリッド：① 回転数 & ③ AT関連 -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-        <!-- ① 回転数 -->
-        <section class="wood-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-accent-navy">
-          <div class="flex items-center gap-2.5 mb-4">
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-accent-navy text-white text-xs font-bold">1</span>
-            <h2 class="text-base sm:text-lg font-bold text-[#2e2119]">回転数</h2>
+      <!-- ① 回転数 -->
+      <section class="wood-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-accent-navy">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-accent-navy text-white text-xs font-bold">1</span>
+          <h2 class="text-base sm:text-lg font-bold text-[#2e2119]">回転数</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="totalGames" class="block text-sm font-semibold text-[#4a3525] mb-1.5">総回転数（G）</label>
+            <input id="totalGames" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
+            <p id="err-totalGames" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="totalGames" class="block text-sm font-semibold text-[#4a3525] mb-1.5">総回転数（G）</label>
-              <input id="totalGames" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
-              <p id="err-totalGames" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
-            </div>
-            <div>
-              <label for="normalGames" class="block text-sm font-semibold text-[#4a3525] mb-1.5">通常時回転数（G）</label>
-              <input id="normalGames" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
-              <p id="err-normalGames" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
-            </div>
+          <div>
+            <label for="normalGames" class="block text-sm font-semibold text-[#4a3525] mb-1.5">通常時回転数（G）</label>
+            <input id="normalGames" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
+            <p id="err-normalGames" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
           </div>
-        </section>
-
-        <!-- ③ AT関連 -->
-        <section class="wood-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-accent-terracotta">
-          <div class="flex items-center gap-2.5 mb-4">
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-accent-terracotta text-white text-xs font-bold">3</span>
-            <h2 class="text-base sm:text-lg font-bold text-[#2e2119]">AT関連・直撃</h2>
-          </div>
-          <div class="grid grid-cols-1 gap-4">
-            <div>
-              <label for="atDirect" class="block text-sm font-semibold text-[#4a3525] mb-1.5">AT直撃回数</label>
-              <input id="atDirect" type="text" inputmode="numeric" placeholder="未入力（0回なら 0 と入力）" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
-              <p id="err-atDirect" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
-            </div>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
       <!-- ② CZ関連 -->
       <section class="wood-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-accent-crimson">
@@ -244,6 +204,21 @@
             <label for="flWins" class="block text-sm font-semibold text-[#4a3525] mb-1.5">FIRST LYCORIS<br class="hidden lg:inline" /> 成功回数</label>
             <input id="flWins" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
             <p id="err-flWins" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ③ AT関連 -->
+      <section class="wood-card rounded-2xl p-4 sm:p-5 border-t-4 border-t-accent-terracotta">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-accent-terracotta text-white text-xs font-bold">3</span>
+          <h2 class="text-base sm:text-lg font-bold text-[#2e2119]">AT関連（直撃）</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="atDirect" class="block text-sm font-semibold text-[#4a3525] mb-1.5">AT直撃回数</label>
+            <input id="atDirect" type="text" inputmode="numeric" placeholder="未入力（0回なら 0 と入力）" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
+            <p id="err-atDirect" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
           </div>
         </div>
       </section>
@@ -434,7 +409,7 @@
         6: { bar: '#d9383a', text: '#a31f21', badge: 'bg-[#fceaea] text-[#a31f21] border-[#e8a2a3]' }
       };
 
-      // 入力フィールド定義
+      // 入力フィールド定義（①→②→③→④→⑤→⑥→⑦順）
       const FIELD_DEFS = [
         { id: 'totalGames', label: '総回転数（G）' },
         { id: 'normalGames', label: '通常時回転数（G）' },
@@ -471,13 +446,12 @@
           .trim();
       }
 
-      /** 入力値のパース（空文字は null、0以上の整数はその数値、それ以外は { error }） */
+      /** 入力値のパース（空文字は null、0以上の整数はその数値、それ以外は error） */
       function parseNonNegativeInt(raw) {
         const cleaned = normalizeInput(raw);
         if (cleaned === '') {
           return { isEmpty: true, value: null, error: null };
         }
-        // 負数・小数・文字を厳密に弾く
         if (!/^\d+$/.test(cleaned)) {
           return {
             isEmpty: false,
@@ -498,8 +472,7 @@
 
       /** ポアソン分布の対数尤度（設定間で共通の -ln(k!) は省略） */
       function logLikelihoodPoisson(k, n, denom) {
-        const p = 1 / denom;
-        const lambda = n * p;
+        const lambda = n / denom;
         return k * Math.log(lambda) - lambda;
       }
 
@@ -518,7 +491,9 @@
 
       /** 表示フォーマット：数値または「未入力」 */
       function fmtInt(val, suffix = '') {
-        return val === null ? '<span class="text-[#9e9086] italic">未入力</span>' : `${val.toLocaleString()}${suffix}`;
+        return val === null
+          ? '<span class="text-[#9e9086] italic font-normal">未入力</span>'
+          : `${val.toLocaleString()}${suffix}`;
       }
 
       /** 確率表示（1/X.X） */
@@ -594,7 +569,7 @@
           }
         });
 
-        // 論理整合性チェック（両方とも入力済みの場合のみ）
+        // 論理整合性チェック
         if (vals.totalGames !== null && vals.normalGames !== null && vals.normalGames > vals.totalGames) {
           errors.push({
             fieldId: 'normalGames',
@@ -643,7 +618,7 @@
           return;
         }
 
-        // CZ合計回数・AT初当たり回数の内部計算（4項目確定時 or 各2項目確定時）
+        // CZ合計回数・AT初当たり回数の内部計算
         const czTotal = (vals.obEntries !== null && vals.flEntries !== null)
           ? vals.obEntries + vals.flEntries
           : null;
@@ -652,7 +627,6 @@
           : null;
 
         // 共通ベルの計算対象決定
-        // AT中共通ベルが入力済み（「0回」含む）なら総回転数、未入力なら通常時回転数
         const bellAtEntered = vals.bellAt !== null;
         let bellSum = null;
         let bellDenom = null;
@@ -670,7 +644,7 @@
           bellDenom = vals.normalGames;
         }
 
-        // 各設定1〜6の対数尤度をゼロから累積（事前確率は均等1/6なので定数は省略可）
+        // 各設定1〜6の対数尤度をゼロから累積（事前確率は均等1/6）
         const totalLogLikes = [0, 0, 0, 0, 0, 0];
         const usedItems = [];
         const unusedItems = [];
@@ -860,17 +834,14 @@
           ? normalizeLogLikelihoods(totalLogLikes)
           : [100 / 6, 100 / 6, 100 / 6, 100 / 6, 100 / 6, 100 / 6];
 
-        // 結果を描画（前回の結果を完全に置き換える）
         renderResults({
           vals,
           czTotal,
           atTotal,
           bellSum,
           bellDenom,
-          bellAtEntered,
           bellModeLabel,
           probs,
-          totalLogLikes,
           usedItems,
           unusedItems
         });
@@ -882,8 +853,8 @@
 
       function renderResults(data) {
         const {
-          vals, czTotal, atTotal, bellSum, bellDenom, bellAtEntered, bellModeLabel,
-          probs, totalLogLikes, usedItems, unusedItems
+          vals, czTotal, atTotal, bellSum, bellDenom, bellModeLabel,
+          probs, usedItems, unusedItems
         } = data;
 
         const maxProb = Math.max(...probs);
@@ -891,7 +862,6 @@
           .map((p, i) => (Math.abs(p - maxProb) < 1e-9 ? i : -1))
           .filter((i) => i !== -1);
         const topIdx = topIndices[topIndices.length - 1];
-        const topSetting = SETTINGS[topIdx];
         const topText = topIndices.length === 6
           ? '均等（判定材料なし）'
           : topIndices.map((i) => `設定${SETTINGS[i]}`).join('・');
@@ -993,7 +963,7 @@
           `;
         }).join('');
 
-        // ④ 推測の根拠（使用した項目）HTML
+        // ④ 推測の根拠 HTML
         const usedReasonsHtml = usedItems.length > 0
           ? usedItems.map((item) => {
               const bestIdx = item.ll.indexOf(Math.max(...item.ll));
@@ -1073,42 +1043,44 @@
             </div>
           </section>
 
-          <!-- ③ 入力データ一覧（自動計算値含む） -->
+          <!-- ③ 入力データ一覧（①→②→③→④→⑤→⑥→⑦順） -->
           <section class="wood-card rounded-2xl p-4 sm:p-6 border-t-4 border-t-accent-mustard">
             <h2 class="text-lg sm:text-xl font-bold text-[#2e2119] mb-4">③ 入力データ一覧</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
 
+              <!-- 左列：① 回転数 → ② CZ関連（入力値・自動計算値） -->
               <div class="p-3.5 rounded-xl bg-[#faf8f5] border border-[#4a3525]/15 space-y-2">
-                <div class="font-bold text-[#4a3525] text-xs tracking-wider mb-1">回転数</div>
+                <div class="font-bold text-[#4a3525] text-xs tracking-wider mb-1">① 回転数</div>
                 <div class="flex justify-between"><span class="text-[#55473d]">総回転数</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.totalGames, ' G')}</span></div>
                 <div class="flex justify-between"><span class="text-[#55473d]">通常時回転数</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.normalGames, ' G')}</span></div>
 
-                <div class="font-bold text-[#4a3525] text-xs tracking-wider pt-2 mb-1 border-t border-[#4a3525]/15">CZ関連・入力値</div>
+                <div class="font-bold text-[#4a3525] text-xs tracking-wider pt-2 mb-1 border-t border-[#4a3525]/15">② CZ関連・入力値</div>
                 <div class="flex justify-between"><span class="text-[#55473d]">OPPOSITE BATTLE 突入</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.obEntries, ' 回')}</span></div>
                 <div class="flex justify-between"><span class="text-[#55473d]">OPPOSITE BATTLE 成功</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.obWins, ' 回')}</span></div>
                 <div class="flex justify-between"><span class="text-[#55473d]">FIRST LYCORIS 突入</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.flEntries, ' 回')}</span></div>
                 <div class="flex justify-between"><span class="text-[#55473d]">FIRST LYCORIS 成功</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.flWins, ' 回')}</span></div>
 
-                <div class="font-bold text-[#4a3525] text-xs tracking-wider pt-2 mb-1 border-t border-[#4a3525]/15">CZ関連・自動計算値</div>
+                <div class="font-bold text-[#4a3525] text-xs tracking-wider pt-2 mb-1 border-t border-[#4a3525]/15">② CZ関連・自動計算値</div>
                 <div class="flex justify-between"><span class="text-[#55473d]">CZ合計回数</span><span class="font-bold text-[#8a6816]">${czTotal === null ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${czTotal} 回（${fmtOdds(czTotal, vals.normalGames)}）`}</span></div>
                 <div class="flex justify-between"><span class="text-[#55473d]">AT初当たり回数</span><span class="font-bold text-[#8a6816]">${atTotal === null ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${atTotal} 回（${fmtOdds(atTotal, vals.normalGames)}）`}</span></div>
               </div>
 
+              <!-- 右列：③ AT関連 → ④ 小役関連 → ⑤〜⑦ 変換高確・CZ当選関連 -->
               <div class="p-3.5 rounded-xl bg-[#faf8f5] border border-[#4a3525]/15 space-y-2">
-                <div class="font-bold text-[#4a3525] text-xs tracking-wider mb-1">AT関連</div>
+                <div class="font-bold text-[#4a3525] text-xs tracking-wider mb-1">③ AT関連（直撃）</div>
                 <div class="flex justify-between"><span class="text-[#55473d]">AT直撃回数</span><span class="font-semibold text-[#2e2119]">${vals.atDirect === null ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${vals.atDirect} 回（${fmtOdds(vals.atDirect, vals.normalGames)}）`}</span></div>
 
-                <div class="font-bold text-[#4a3525] text-xs tracking-wider pt-2 mb-1 border-t border-[#4a3525]/15">小役関連（共通ベル）</div>
+                <div class="font-bold text-[#4a3525] text-xs tracking-wider pt-2 mb-1 border-t border-[#4a3525]/15">④ 小役関連（共通ベル）</div>
                 <div class="flex justify-between"><span class="text-[#55473d]">通常時 共通ベル</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.bellNormal, ' 回')}</span></div>
                 <div class="flex justify-between"><span class="text-[#55473d]">AT中 共通ベル</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.bellAt, ' 回')}</span></div>
                 <div class="flex justify-between"><span class="text-[#55473d]">共通ベル合計回数</span><span class="font-semibold text-[#2e2119]">${fmtInt(bellSum, ' 回')}</span></div>
                 <div class="flex justify-between"><span class="text-[#55473d]">計算対象回転数</span><span class="font-semibold text-[#2e2119]">${fmtInt(bellDenom, ' G')}</span></div>
                 <div class="flex justify-between"><span class="text-[#55473d]">共通ベル合算確率</span><span class="font-bold text-[#8a6816]">${fmtOdds(bellSum, bellDenom)}</span></div>
 
-                <div class="font-bold text-[#4a3525] text-xs tracking-wider pt-2 mb-1 border-t border-[#4a3525]/15">変換高確・CZ当選関連</div>
-                <div class="flex justify-between"><span class="text-[#55473d]">弱リコリス目</span><span class="font-semibold text-[#2e2119]">${(vals.weakWins === null || vals.weakTrials === null) ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${vals.weakWins} / ${vals.weakTrials}（${fmtPct(vals.weakWins, vals.weakTrials)}）`}</span></div>
-                <div class="flex justify-between"><span class="text-[#55473d]">150G到達時</span><span class="font-semibold text-[#2e2119]">${(vals.g150Wins === null || vals.g150Trials === null) ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${vals.g150Wins} / ${vals.g150Trials}（${fmtPct(vals.g150Wins, vals.g150Trials)}）`}</span></div>
-                <div class="flex justify-between"><span class="text-[#55473d]">400G到達時</span><span class="font-semibold text-[#2e2119]">${(vals.g400Wins === null || vals.g400Trials === null) ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${vals.g400Wins} / ${vals.g400Trials}（${fmtPct(vals.g400Wins, vals.g400Trials)}）`}</span></div>
+                <div class="font-bold text-[#4a3525] text-xs tracking-wider pt-2 mb-1 border-t border-[#4a3525]/15">⑤〜⑦ 変換高確・CZ当選関連</div>
+                <div class="flex justify-between"><span class="text-[#55473d]">⑤ 弱リコリス目</span><span class="font-semibold text-[#2e2119]">${(vals.weakWins === null || vals.weakTrials === null) ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${vals.weakWins} / ${vals.weakTrials}（${fmtPct(vals.weakWins, vals.weakTrials)}）`}</span></div>
+                <div class="flex justify-between"><span class="text-[#55473d]">⑥ 150G到達時</span><span class="font-semibold text-[#2e2119]">${(vals.g150Wins === null || vals.g150Trials === null) ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${vals.g150Wins} / ${vals.g150Trials}（${fmtPct(vals.g150Wins, vals.g150Trials)}）`}</span></div>
+                <div class="flex justify-between"><span class="text-[#55473d]">⑦ 400G到達時</span><span class="font-semibold text-[#2e2119]">${(vals.g400Wins === null || vals.g400Trials === null) ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${vals.g400Wins} / ${vals.g400Trials}（${fmtPct(vals.g400Wins, vals.g400Trials)}）`}</span></div>
               </div>
             </div>
           </section>
