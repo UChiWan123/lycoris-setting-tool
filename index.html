@@ -40,7 +40,7 @@
   </script>
 
   <style>
-    /* 明るいアイボリー／ウォームホワイトの背景に繊細なカフェ調の質感 */
+    /* 1の色彩デザイン：明るいアイボリー／ウォームホワイトの背景に繊細なカフェ調の質感 */
     body {
       background-color: #faf8f5;
       background-image:
@@ -84,6 +84,21 @@
     }
     .walnut-input::placeholder {
       color: #9e9086;
+    }
+
+    /* スピンボタン非表示 */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* 2のステッパーボタン押下フィードバック */
+    .step-btn:active {
+      transform: scale(0.95);
     }
 
     /* 横棒グラフのアニメーション */
@@ -161,12 +176,24 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="totalGames" class="block text-sm font-semibold text-[#4a3525] mb-1.5">総回転数（G）</label>
-            <input id="totalGames" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
+            <div class="relative flex items-center">
+              <input id="totalGames" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 pr-10 text-base sm:text-lg font-medium" />
+              <button type="button" data-clear="totalGames" title="未入力に戻す" aria-label="総回転数をクリア"
+                class="absolute right-2.5 w-7 h-7 rounded-full flex items-center justify-center text-[#6e5e53]/70 hover:text-accent-crimson hover:bg-accent-crimson/10 transition text-lg leading-none cursor-pointer">
+                ×
+              </button>
+            </div>
             <p id="err-totalGames" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
           </div>
           <div>
             <label for="normalGames" class="block text-sm font-semibold text-[#4a3525] mb-1.5">通常時回転数（G）</label>
-            <input id="normalGames" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
+            <div class="relative flex items-center">
+              <input id="normalGames" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 pr-10 text-base sm:text-lg font-medium" />
+              <button type="button" data-clear="normalGames" title="未入力に戻す" aria-label="通常時回転数をクリア"
+                class="absolute right-2.5 w-7 h-7 rounded-full flex items-center justify-center text-[#6e5e53]/70 hover:text-accent-crimson hover:bg-accent-crimson/10 transition text-lg leading-none cursor-pointer">
+                ×
+              </button>
+            </div>
             <p id="err-normalGames" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
           </div>
         </div>
@@ -185,26 +212,10 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div>
-            <label for="obEntries" class="block text-sm font-semibold text-[#4a3525] mb-1.5">OPPOSITE BATTLE<br class="hidden lg:inline" /> 突入回数</label>
-            <input id="obEntries" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
-            <p id="err-obEntries" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
-          </div>
-          <div>
-            <label for="obWins" class="block text-sm font-semibold text-[#4a3525] mb-1.5">OPPOSITE BATTLE<br class="hidden lg:inline" /> 成功回数</label>
-            <input id="obWins" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
-            <p id="err-obWins" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
-          </div>
-          <div>
-            <label for="flEntries" class="block text-sm font-semibold text-[#4a3525] mb-1.5">FIRST LYCORIS<br class="hidden lg:inline" /> 突入回数</label>
-            <input id="flEntries" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
-            <p id="err-flEntries" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
-          </div>
-          <div>
-            <label for="flWins" class="block text-sm font-semibold text-[#4a3525] mb-1.5">FIRST LYCORIS<br class="hidden lg:inline" /> 成功回数</label>
-            <input id="flWins" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
-            <p id="err-flWins" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
-          </div>
+          <div class="stepper-field" data-id="obEntries" data-label="OPPOSITE BATTLE 突入回数"></div>
+          <div class="stepper-field" data-id="obWins" data-label="OPPOSITE BATTLE 成功回数"></div>
+          <div class="stepper-field" data-id="flEntries" data-label="FIRST LYCORIS 突入回数"></div>
+          <div class="stepper-field" data-id="flWins" data-label="FIRST LYCORIS 成功回数"></div>
         </div>
       </section>
 
@@ -215,11 +226,7 @@
           <h2 class="text-base sm:text-lg font-bold text-[#2e2119]">AT関連（直撃）</h2>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="atDirect" class="block text-sm font-semibold text-[#4a3525] mb-1.5">AT直撃回数</label>
-            <input id="atDirect" type="text" inputmode="numeric" placeholder="未入力（0回なら 0 と入力）" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
-            <p id="err-atDirect" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
-          </div>
+          <div class="stepper-field" data-id="atDirect" data-label="AT直撃回数" data-placeholder="未入力（0回なら 0）"></div>
         </div>
       </section>
 
@@ -236,16 +243,8 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="bellNormal" class="block text-sm font-semibold text-[#4a3525] mb-1.5">共通ベル（通常時）</label>
-            <input id="bellNormal" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
-            <p id="err-bellNormal" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
-          </div>
-          <div>
-            <label for="bellAt" class="block text-sm font-semibold text-[#4a3525] mb-1.5">共通ベル（AT中）</label>
-            <input id="bellAt" type="text" inputmode="numeric" placeholder="未入力（0回なら 0 と入力）" class="walnut-input w-full rounded-xl px-3.5 py-3 text-base sm:text-lg font-medium" />
-            <p id="err-bellAt" class="hidden mt-1.5 text-xs text-accent-crimson font-medium"></p>
-          </div>
+          <div class="stepper-field" data-id="bellNormal" data-label="共通ベル（通常時）"></div>
+          <div class="stepper-field" data-id="bellAt" data-label="共通ベル（AT中）" data-placeholder="未入力（0回なら 0）"></div>
         </div>
       </section>
 
@@ -261,17 +260,9 @@
           <p class="text-[11px] text-[#6e5e53] mb-4 leading-relaxed">
             抽選結果を確認できた機会だけを入力してください。結果不明・観測不能だったケースは分母に含めないでください。
           </p>
-          <div class="grid grid-cols-2 gap-3 mt-auto">
-            <div>
-              <label for="weakTrials" class="block text-xs font-semibold text-[#4a3525] mb-1.5">抽選機会数</label>
-              <input id="weakTrials" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3 py-3 text-base font-medium" />
-              <p id="err-weakTrials" class="hidden mt-1 text-xs text-accent-crimson font-medium"></p>
-            </div>
-            <div>
-              <label for="weakWins" class="block text-xs font-semibold text-[#4a3525] mb-1.5">移行成功回数</label>
-              <input id="weakWins" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3 py-3 text-base font-medium" />
-              <p id="err-weakWins" class="hidden mt-1 text-xs text-accent-crimson font-medium"></p>
-            </div>
+          <div class="space-y-3 mt-auto">
+            <div class="stepper-field" data-id="weakTrials" data-label="抽選機会数"></div>
+            <div class="stepper-field" data-id="weakWins" data-label="移行成功回数"></div>
           </div>
         </section>
 
@@ -284,17 +275,9 @@
           <p class="text-[11px] text-[#6e5e53] mb-4 leading-relaxed">
             1回の抽選機会は、1回の独立した通常時スタートにおける150G到達時の抽選とします。同じ通常時スタート中の複数回の到達を重複して数えないでください。
           </p>
-          <div class="grid grid-cols-2 gap-3 mt-auto">
-            <div>
-              <label for="g150Trials" class="block text-xs font-semibold text-[#4a3525] mb-1.5">抽選機会数</label>
-              <input id="g150Trials" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3 py-3 text-base font-medium" />
-              <p id="err-g150Trials" class="hidden mt-1 text-xs text-accent-crimson font-medium"></p>
-            </div>
-            <div>
-              <label for="g150Wins" class="block text-xs font-semibold text-[#4a3525] mb-1.5">移行成功回数</label>
-              <input id="g150Wins" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3 py-3 text-base font-medium" />
-              <p id="err-g150Wins" class="hidden mt-1 text-xs text-accent-crimson font-medium"></p>
-            </div>
+          <div class="space-y-3 mt-auto">
+            <div class="stepper-field" data-id="g150Trials" data-label="抽選機会数"></div>
+            <div class="stepper-field" data-id="g150Wins" data-label="移行成功回数"></div>
           </div>
         </section>
 
@@ -307,17 +290,9 @@
           <p class="text-[11px] text-[#6e5e53] mb-4 leading-relaxed">
             400G到達時のCZ抽選結果を確認できた機会だけを分母に含めてください。
           </p>
-          <div class="grid grid-cols-2 gap-3 mt-auto">
-            <div>
-              <label for="g400Trials" class="block text-xs font-semibold text-[#4a3525] mb-1.5">抽選機会数</label>
-              <input id="g400Trials" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3 py-3 text-base font-medium" />
-              <p id="err-g400Trials" class="hidden mt-1 text-xs text-accent-crimson font-medium"></p>
-            </div>
-            <div>
-              <label for="g400Wins" class="block text-xs font-semibold text-[#4a3525] mb-1.5">CZ当選回数</label>
-              <input id="g400Wins" type="text" inputmode="numeric" placeholder="未入力" class="walnut-input w-full rounded-xl px-3 py-3 text-base font-medium" />
-              <p id="err-g400Wins" class="hidden mt-1 text-xs text-accent-crimson font-medium"></p>
-            </div>
+          <div class="space-y-3 mt-auto">
+            <div class="stepper-field" data-id="g400Trials" data-label="抽選機会数"></div>
+            <div class="stepper-field" data-id="g400Wins" data-label="CZ当選回数"></div>
           </div>
         </section>
       </div>
@@ -335,13 +310,46 @@
       </div>
     </form>
 
-    <!-- 推測結果エリア（フォームの直下に表示） -->
+    <!-- 推測結果エリア（1のデザイン・構成をそのまま採用） -->
     <div id="resultsContainer" class="hidden mt-8 sm:mt-10 pt-8 border-t-2 border-[#4a3525]/20 space-y-6">
       <!-- JavaScriptで動的に最新の推測結果を描画（前回の結果を完全に置換） -->
     </div>
 
+    <!-- 2の設定別解析数値リファレンス（1の色彩デザインに合わせて調和） -->
+    <details class="mt-10 wood-card rounded-2xl overflow-hidden border-t-4 border-t-[#4a3525]">
+      <summary class="px-5 py-4 cursor-pointer font-bold text-sm sm:text-base text-[#2e2119] flex items-center justify-between hover:bg-[#f6f1ea] transition select-none">
+        <span>設定別解析数値（暫定解析データ）を表示</span>
+        <span class="text-xs font-semibold text-[#5c4033] bg-[#faf8f5] border border-[#4a3525]/20 px-2.5 py-1 rounded-full">クリックで開閉</span>
+      </summary>
+      <div class="px-4 sm:px-5 pb-5 pt-2 border-t border-[#4a3525]/15 overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm border-collapse min-w-[580px]">
+          <thead>
+            <tr class="border-b-2 border-[#4a3525]/20 text-[#4a3525] bg-[#faf8f5]">
+              <th class="py-2.5 px-3 text-left font-bold">解析項目</th>
+              <th class="py-2.5 px-2 text-right font-bold">設定1</th>
+              <th class="py-2.5 px-2 text-right font-bold">設定2</th>
+              <th class="py-2.5 px-2 text-right font-bold">設定3</th>
+              <th class="py-2.5 px-2 text-right font-bold">設定4</th>
+              <th class="py-2.5 px-2 text-right font-bold">設定5</th>
+              <th class="py-2.5 px-2 text-right font-bold text-accent-crimson">設定6</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#4a3525]/10 text-[#2e2119]">
+            <tr><td class="py-2.5 px-3 font-medium">CZ合算確率</td><td class="text-right px-2 tabular-nums">1/198.7</td><td class="text-right px-2 tabular-nums">1/196.9</td><td class="text-right px-2 tabular-nums">1/191.3</td><td class="text-right px-2 tabular-nums">1/183.3</td><td class="text-right px-2 tabular-nums">1/175.9</td><td class="text-right px-2 tabular-nums font-semibold text-accent-crimson">1/169.4</td></tr>
+            <tr class="bg-[#faf8f5]/60"><td class="py-2.5 px-3 font-medium">AT初当たり確率</td><td class="text-right px-2 tabular-nums">1/328.8</td><td class="text-right px-2 tabular-nums">1/323.4</td><td class="text-right px-2 tabular-nums">1/312.1</td><td class="text-right px-2 tabular-nums">1/288.3</td><td class="text-right px-2 tabular-nums">1/271.6</td><td class="text-right px-2 tabular-nums font-semibold text-accent-crimson">1/256.7</td></tr>
+            <tr><td class="py-2.5 px-3 font-medium">FIRST LYCORIS出現確率</td><td class="text-right px-2 tabular-nums">1/3965.0</td><td class="text-right px-2 tabular-nums">1/3706.6</td><td class="text-right px-2 tabular-nums">1/3107.3</td><td class="text-right px-2 tabular-nums">1/2925.9</td><td class="text-right px-2 tabular-nums">1/2425.8</td><td class="text-right px-2 tabular-nums font-semibold text-accent-crimson">1/2084.8</td></tr>
+            <tr class="bg-[#faf8f5]/60"><td class="py-2.5 px-3 font-medium">AT直撃確率</td><td class="text-right px-2 tabular-nums">1/22429.5</td><td class="text-right px-2 tabular-nums">1/19006.5</td><td class="text-right px-2 tabular-nums">1/15454.1</td><td class="text-right px-2 tabular-nums">1/10809.3</td><td class="text-right px-2 tabular-nums">1/7809.6</td><td class="text-right px-2 tabular-nums font-semibold text-accent-crimson">1/6263.7</td></tr>
+            <tr><td class="py-2.5 px-3 font-medium">共通ベル確率</td><td class="text-right px-2 tabular-nums">1/95.8</td><td class="text-right px-2 tabular-nums">1/95.8</td><td class="text-right px-2 tabular-nums">1/95.8</td><td class="text-right px-2 tabular-nums">1/87.6</td><td class="text-right px-2 tabular-nums">1/83.2</td><td class="text-right px-2 tabular-nums font-semibold text-accent-crimson">1/79.1</td></tr>
+            <tr class="bg-[#faf8f5]/60"><td class="py-2.5 px-3 font-medium">弱リコリス目からの変換高確移行率</td><td class="text-right px-2 tabular-nums">38.3%</td><td class="text-right px-2 tabular-nums">38.3%</td><td class="text-right px-2 tabular-nums">39.1%</td><td class="text-right px-2 tabular-nums">41.0%</td><td class="text-right px-2 tabular-nums">43.0%</td><td class="text-right px-2 tabular-nums font-semibold text-accent-crimson">44.9%</td></tr>
+            <tr><td class="py-2.5 px-3 font-medium">150G到達時の変換高確移行率</td><td class="text-right px-2 tabular-nums">50.0%</td><td class="text-right px-2 tabular-nums">50.0%</td><td class="text-right px-2 tabular-nums">50.0%</td><td class="text-right px-2 tabular-nums">54.7%</td><td class="text-right px-2 tabular-nums">58.6%</td><td class="text-right px-2 tabular-nums font-semibold text-accent-crimson">62.5%</td></tr>
+            <tr class="bg-[#faf8f5]/60"><td class="py-2.5 px-3 font-medium">400G到達時のCZ当選率</td><td class="text-right px-2 tabular-nums">10.9%</td><td class="text-right px-2 tabular-nums">11.7%</td><td class="text-right px-2 tabular-nums">14.5%</td><td class="text-right px-2 tabular-nums">16.8%</td><td class="text-right px-2 tabular-nums">19.5%</td><td class="text-right px-2 tabular-nums font-semibold text-accent-crimson">25.4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
     <!-- フッター -->
-    <footer class="mt-12 pt-5 border-t border-[#4a3525]/15 text-center text-xs text-[#6e5e53] space-y-1">
+    <footer class="mt-10 pt-5 border-t border-[#4a3525]/15 text-center text-xs text-[#6e5e53] space-y-1">
       <p>※ 本ツールで使用している設定別数値は暫定解析データであり、推測確率は実際の設定と一致することを保証しません。</p>
       <p class="text-[#8f7f73]">Light Walnut Cafe Edition — Statistical Setting Estimator</p>
     </footer>
@@ -399,7 +407,7 @@
         }
       };
 
-      // 設定別のテーマカラー配色（グラフ・バッジ用）
+      // 設定別のテーマカラー配色（1のグラフ・バッジ配色）
       const SETTING_COLORS = {
         1: { bar: '#8a7a6e', text: '#55473d', badge: 'bg-[#f3eee8] text-[#55473d] border-[#cbbcb0]' },
         2: { bar: '#6e5d52', text: '#4a3525', badge: 'bg-[#ede5dc] text-[#4a3525] border-[#bfa999]' },
@@ -436,7 +444,48 @@
       const resultsContainer = document.getElementById('resultsContainer');
 
       // ============================================================
-      // 2. ユーティリティ関数
+      // 2. ステッパー付き入力フィールド生成（2の操作感を1の色彩で再現）
+      // ============================================================
+      function initStepperFields() {
+        const containers = document.querySelectorAll('.stepper-field');
+        containers.forEach((container) => {
+          const id = container.dataset.id;
+          const label = container.dataset.label;
+          const placeholder = container.dataset.placeholder || '未入力';
+          container.className = 'space-y-1.5';
+          container.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <label for="${id}" class="text-xs sm:text-sm font-semibold text-[#4a3525] leading-tight">${label}</label>
+              <button type="button" data-clear="${id}" title="未入力に戻す" aria-label="${label}を未入力に戻す"
+                class="text-[11px] text-[#6e5e53] hover:text-accent-crimson px-1.5 py-0.5 rounded hover:bg-accent-crimson/10 transition shrink-0 cursor-pointer">
+                クリア ×
+              </button>
+            </div>
+            <div class="flex items-stretch gap-1.5">
+              <button type="button" data-step="-1" data-target="${id}" aria-label="${label}を1減らす"
+                class="step-btn w-11 sm:w-12 shrink-0 rounded-xl bg-[#4a3525] hover:bg-[#5c4033] text-white font-bold text-base border border-[#4a3525]/20 shadow-sm transition flex items-center justify-center select-none cursor-pointer">
+                -1
+              </button>
+              <input
+                type="text"
+                inputmode="numeric"
+                id="${id}"
+                name="${id}"
+                placeholder="${placeholder}"
+                class="walnut-input w-full min-w-0 rounded-xl px-2.5 py-2.5 text-center text-base font-medium"
+              />
+              <button type="button" data-step="1" data-target="${id}" aria-label="${label}を1増やす"
+                class="step-btn w-11 sm:w-12 shrink-0 rounded-xl bg-accent-navy hover:brightness-110 text-white font-bold text-base border border-accent-navy/20 shadow-sm transition flex items-center justify-center select-none cursor-pointer">
+                +1
+              </button>
+            </div>
+            <p id="err-${id}" class="hidden mt-1 text-xs text-accent-crimson font-medium"></p>
+          `;
+        });
+      }
+
+      // ============================================================
+      // 3. ユーティリティ関数
       // ============================================================
 
       /** 全角数字を半角に変換し、前後の空白を除去 */
@@ -509,20 +558,43 @@
         return `${((wins / trials) * 100).toFixed(1)}%`;
       }
 
+      /**
+       * 最大剰余法（Largest Remainder Method）で小数第1位へ丸め、合計を厳密に 100.0% にする
+       * （最有力設定だけに誤差を押し付けるのではなく、理論値との丸め誤差が最小になるように配分）
+       */
+      function roundPercentagesTo100(probs) {
+        const scaled = probs.map((p) => p * 10);
+        const floored = scaled.map((s) => Math.floor(s));
+        let remainder = 1000 - floored.reduce((a, b) => a + b, 0);
+
+        const fracIndices = scaled
+          .map((s, i) => ({ i, frac: s - floored[i] }))
+          .sort((a, b) => b.frac - a.frac);
+
+        for (let k = 0; k < remainder; k++) {
+          floored[fracIndices[k % fracIndices.length].i] += 1;
+        }
+        return floored.map((f) => f / 10);
+      }
+
       // ============================================================
-      // 3. エラー表示のクリア・設定
+      // 4. エラー表示のクリア・設定
       // ============================================================
+
+      function clearFieldError(id) {
+        const inputEl = document.getElementById(id);
+        const errEl = document.getElementById(`err-${id}`);
+        if (inputEl) inputEl.classList.remove('input-error');
+        if (errEl) {
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+        }
+      }
 
       function clearErrors() {
         errorSummary.classList.add('hidden');
         errorSummaryList.innerHTML = '';
-        FIELD_DEFS.forEach(({ id }) => {
-          const inputEl = document.getElementById(id);
-          const errEl = document.getElementById(`err-${id}`);
-          inputEl.classList.remove('input-error');
-          errEl.textContent = '';
-          errEl.classList.add('hidden');
-        });
+        FIELD_DEFS.forEach(({ id }) => clearFieldError(id));
       }
 
       function showErrors(errors) {
@@ -547,14 +619,13 @@
       }
 
       // ============================================================
-      // 4. バリデーション & 推測計算
+      // 5. バリデーション & 推測計算
       // ============================================================
 
       function runEstimation(event) {
         event.preventDefault();
         clearErrors();
 
-        // 毎回フォームから最新値を新規取得（前回状態は一切引き継がない）
         const vals = {};
         const errors = [];
 
@@ -565,7 +636,7 @@
             errors.push({ fieldId: id, label, message: parsed.error });
             vals[id] = null;
           } else {
-            vals[id] = parsed.value; // 未入力は null、0回は 0
+            vals[id] = parsed.value;
           }
         });
 
@@ -644,7 +715,7 @@
           bellDenom = vals.normalGames;
         }
 
-        // 各設定1〜6の対数尤度をゼロから累積（事前確率は均等1/6）
+        // 各設定1〜6の対数尤度をゼロから累積
         const totalLogLikes = [0, 0, 0, 0, 0, 0];
         const usedItems = [];
         const unusedItems = [];
@@ -848,7 +919,7 @@
       }
 
       // ============================================================
-      // 5. 推測結果の描画
+      // 6. 推測結果の描画（1のデザイン・構成）
       // ============================================================
 
       function renderResults(data) {
@@ -866,10 +937,8 @@
           ? '均等（判定材料なし）'
           : topIndices.map((i) => `設定${SETTINGS[i]}`).join('・');
 
-        // 合計が100.0%になるよう表示用の丸め値を調整
-        const rounded = probs.map((p) => Number(p.toFixed(1)));
-        const diff = Number((100.0 - rounded.reduce((a, b) => a + b, 0)).toFixed(1));
-        rounded[topIdx] = Number((rounded[topIdx] + diff).toFixed(1));
+        // 最大剰余法で合計100.0%に丸め（誤差が最も少なく偏りがない）
+        const rounded = roundPercentagesTo100(probs);
 
         // 信頼性評価
         const totalG = vals.totalGames ?? 0;
@@ -916,7 +985,7 @@
                   <div class="bar-fill h-full rounded-lg" style="width: ${Math.max(pct, 0)}%; background-color: ${color.bar};"></div>
                 </div>
               </div>
-              <div class="w-16 sm:w-20 text-right flex-shrink-0 font-bold text-sm sm:text-base ${isTop ? 'text-accent-crimson' : 'text-[#2e2119]'}">
+              <div class="w-16 sm:w-20 text-right flex-shrink-0 font-bold text-sm sm:text-base tabular-nums ${isTop ? 'text-accent-crimson' : 'text-[#2e2119]'}">
                 ${pct.toFixed(1)}%
               </div>
             </div>
@@ -954,7 +1023,7 @@
           return `
             <tr class="border-b border-[#4a3525]/10 last:border-b-0">
               <td class="py-3 px-3 font-bold text-[#2e2119] whitespace-nowrap">設定${s}</td>
-              <td class="py-3 px-3 text-right font-semibold text-[#2e2119] whitespace-nowrap">${pct.toFixed(1)}%</td>
+              <td class="py-3 px-3 text-right font-semibold text-[#2e2119] whitespace-nowrap tabular-nums">${pct.toFixed(1)}%</td>
               <td class="py-3 px-3 text-center whitespace-nowrap">
                 <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold border ${fitBadge}">${fit}</span>
               </td>
@@ -1001,7 +1070,6 @@
             `).join('')
           : '<li class="text-xs text-[#4d5c2f] font-medium">すべての解析項目が推測計算に使用されました。</li>';
 
-        // 結果エリア全体のHTMLを組み立てて置換
         resultsContainer.innerHTML = `
           <!-- ① 設定推測結果 -->
           <section class="wood-card rounded-2xl p-4 sm:p-6 border-t-4 border-t-accent-crimson">
@@ -1019,7 +1087,7 @@
               ${barsHtml}
             </div>
             <div class="mt-3 text-right text-xs text-[#6e5e53]">
-              合計：100.0%（丸め誤差は最有力設定で調整）
+              合計：100.0%（最大剰余法により丸め誤差を最小化して配分）
             </div>
           </section>
 
@@ -1048,7 +1116,6 @@
             <h2 class="text-lg sm:text-xl font-bold text-[#2e2119] mb-4">③ 入力データ一覧</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
 
-              <!-- 左列：① 回転数 → ② CZ関連（入力値・自動計算値） -->
               <div class="p-3.5 rounded-xl bg-[#faf8f5] border border-[#4a3525]/15 space-y-2">
                 <div class="font-bold text-[#4a3525] text-xs tracking-wider mb-1">① 回転数</div>
                 <div class="flex justify-between"><span class="text-[#55473d]">総回転数</span><span class="font-semibold text-[#2e2119]">${fmtInt(vals.totalGames, ' G')}</span></div>
@@ -1065,7 +1132,6 @@
                 <div class="flex justify-between"><span class="text-[#55473d]">AT初当たり回数</span><span class="font-bold text-[#8a6816]">${atTotal === null ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${atTotal} 回（${fmtOdds(atTotal, vals.normalGames)}）`}</span></div>
               </div>
 
-              <!-- 右列：③ AT関連 → ④ 小役関連 → ⑤〜⑦ 変換高確・CZ当選関連 -->
               <div class="p-3.5 rounded-xl bg-[#faf8f5] border border-[#4a3525]/15 space-y-2">
                 <div class="font-bold text-[#4a3525] text-xs tracking-wider mb-1">③ AT関連（直撃）</div>
                 <div class="flex justify-between"><span class="text-[#55473d]">AT直撃回数</span><span class="font-semibold text-[#2e2119]">${vals.atDirect === null ? '<span class="text-[#9e9086] italic font-normal">未入力</span>' : `${vals.atDirect} 回（${fmtOdds(vals.atDirect, vals.normalGames)}）`}</span></div>
@@ -1129,8 +1195,49 @@
       }
 
       // ============================================================
-      // 6. リセット処理
+      // 7. イベント登録・リセット処理
       // ============================================================
+
+      function bindFormControls() {
+        form.addEventListener('click', (e) => {
+          const stepBtn = e.target.closest('button[data-step]');
+          if (stepBtn) {
+            const targetId = stepBtn.dataset.target;
+            const delta = parseInt(stepBtn.dataset.step, 10);
+            const input = document.getElementById(targetId);
+            if (!input) return;
+
+            const cleaned = normalizeInput(input.value);
+            if (cleaned === '') {
+              input.value = delta > 0 ? '1' : '0';
+            } else if (!/^\d+$/.test(cleaned)) {
+              input.value = delta > 0 ? '1' : '0';
+            } else {
+              const num = Number(cleaned);
+              const next = Math.max(0, Math.floor(num) + delta);
+              input.value = String(next);
+            }
+            clearFieldError(targetId);
+            return;
+          }
+
+          const clearBtn = e.target.closest('button[data-clear]');
+          if (clearBtn) {
+            const targetId = clearBtn.dataset.clear;
+            const input = document.getElementById(targetId);
+            if (input) {
+              input.value = '';
+              clearFieldError(targetId);
+            }
+          }
+        });
+
+        form.addEventListener('input', (e) => {
+          if (e.target && e.target.id) {
+            clearFieldError(e.target.id);
+          }
+        });
+      }
 
       function resetAll() {
         FIELD_DEFS.forEach(({ id }) => {
@@ -1142,7 +1249,8 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // イベント登録
+      initStepperFields();
+      bindFormControls();
       form.addEventListener('submit', runEstimation);
       resetBtn.addEventListener('click', resetAll);
     })();
