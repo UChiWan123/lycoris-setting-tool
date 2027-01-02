@@ -96,6 +96,12 @@
       -moz-appearance: textfield;
     }
 
+    /* iOS Safariでのボタン連打時のダブルタップズームを防止 */
+    .step-btn,
+    button {
+      touch-action: manipulation;
+    }
+
     /* 2のステッパーボタン押下フィードバック */
     .step-btn:active {
       transform: scale(0.95);
